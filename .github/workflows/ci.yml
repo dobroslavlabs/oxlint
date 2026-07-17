@@ -34,14 +34,15 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # dist/ is gitignored; build first so @dobroslavlabs/oxlint/* resolves for typecheck/lint.
+      - name: Build (publint + attw + unused)
+        run: bun run build
+
       - name: Typecheck
         run: bun run typecheck
 
       - name: Test
         run: bun run test
-
-      - name: Build (publint + attw + unused)
-        run: bun run build
 
       - name: Format check
         run: bun run fmt:check

@@ -72,7 +72,7 @@
     "lint:fix": "bun run build && ultracite fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "check": "bun run typecheck && bun run test && bun run build && bun run fmt:check && ultracite check",
+    "check": "bun run build && bun run typecheck && bun run test && bun run fmt:check && ultracite check",
     "pack:dry": "bun run check && npm pack --dry-run",
     "login": "npm login --auth-type=web",
     "release": "npm publish --access public",

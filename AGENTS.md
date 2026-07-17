@@ -31,7 +31,7 @@ React-rule messages suggest existing UI components (`<Button>`, `<Table>`, …) 
 | Plugin API | `@oxlint/plugins` (`definePlugin`, `defineRule`, prefer `createOnce`) |
 | Build | [tsdown](https://tsdown.dev/) → `dist/` (plugin + presets); publint + attw (esm-only) + unused |
 | Tests | Vitest + `RuleTester` from `oxlint/plugins-dev` on **Node 22+** (not Bun’s test runtime) |
-| Lint / format | [Ultracite](https://www.ultracite.ai/) oxlint (`core` + `vitest`) + oxfmt; dogfoods `@dobroslavlabs/oxlint/recommended` |
+| Lint / format | [Ultracite](https://www.ultracite.ai/) oxlint (`core` + `vitest`) + oxfmt; dogfoods `@dobroslavlabs/oxlint/recommended` (requires `dist/` — build before typecheck/lint) |
 | Local oxlint extras | `import/extensions: "never"`; `no-unused-vars` with `fix.imports: "safe-fix"` |
 | Editor | `.vscode` — Oxc format (`source.format.oxc`) then fix-all (`source.fixAll.oxc`) on save |
 | CI | `.github/workflows/ci.yml` on **`main`** only — no publish job |
@@ -51,7 +51,7 @@ src/
     recommended.ts              # extends core + react
 tests/rules/<surface>/*.test.ts
 dist/                           # generated (published)
-oxlint.config.ts                # Ultracite + recommended + local rules
+oxlint.config.ts                # Ultracite + @dobroslavlabs/oxlint/recommended (needs dist/)
 oxfmt.config.ts
 tsconfig.json
 tsdown.config.ts
@@ -188,7 +188,7 @@ bun run typecheck
 bun run build          # tsdown + publint + attw + unused
 bun run fmt / fmt:check
 bun run lint / lint:fix
-bun run check          # typecheck → test → build → fmt:check → ultracite check
+bun run check          # build → typecheck → test → fmt:check → ultracite check
 bun run pack:dry       # check + npm pack --dry-run
 bun run login          # npm login --auth-type=web
 bun run release        # npm publish --access public (local only)

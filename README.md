@@ -77,7 +77,7 @@ bun run typecheck   # strict TypeScript 7
 bun run fmt         # oxfmt
 bun run lint        # build + ultracite check (dogfoods this package)
 bun run build       # tsdown → dist (publint + attw + unused)
-bun run check       # typecheck → test → build → fmt:check → lint
+bun run check       # build → typecheck → test → fmt:check → lint
 ```
 
 Stack: [Bun](https://bun.sh) · TypeScript 7 · [Ultracite](https://www.ultracite.ai/) (oxlint + oxfmt) · [tsdown](https://tsdown.dev/) · [Vitest](https://vitest.dev) · `@oxlint/plugins`
