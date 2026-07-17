@@ -1,0 +1,109 @@
+{
+  "name": "@dobroslavlabs/oxlint",
+  "version": "0.1.0",
+  "description": "Custom Oxlint rules and presets for JS/TS and React/JSX codebases",
+  "keywords": [
+    "design-system",
+    "dobroslavlabs",
+    "eslint",
+    "jsx",
+    "linter",
+    "oxlint",
+    "plugin",
+    "preset",
+    "react"
+  ],
+  "homepage": "https://github.com/dobroslavlabs/oxlint#readme",
+  "bugs": {
+    "url": "https://github.com/dobroslavlabs/oxlint/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Dobroslav Radosavljevic",
+    "url": "https://github.com/dobroslavlabs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dobroslavlabs/oxlint.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/presets/core.d.ts",
+      "import": "./dist/presets/core.js",
+      "default": "./dist/presets/core.js"
+    },
+    "./react": {
+      "types": "./dist/presets/react.d.ts",
+      "import": "./dist/presets/react.js",
+      "default": "./dist/presets/react.js"
+    },
+    "./recommended": {
+      "types": "./dist/presets/recommended.d.ts",
+      "import": "./dist/presets/recommended.js",
+      "default": "./dist/presets/recommended.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "bun run build && ultracite check",
+    "lint:fix": "bun run build && ultracite fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "check": "bun run typecheck && bun run test && bun run build && bun run fmt:check && ultracite check",
+    "pack:dry": "bun run check && npm pack --dry-run",
+    "login": "npm login --auth-type=web",
+    "release": "npm publish --access public",
+    "prepack": "bun run build",
+    "prepublishOnly": "bun run check"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "^1.74.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@dobroslavlabs/oxlint": ".",
+    "@types/node": "^26.1.1",
+    "oxfmt": "^0.59.0",
+    "oxlint": "^1.74.0",
+    "publint": "^0.3.21",
+    "tsdown": "^0.22.9",
+    "typescript": "^7",
+    "ultracite": "^7.9.4",
+    "unplugin-unused": "^0.5.7",
+    "vitest": "^4.1.10"
+  },
+  "peerDependencies": {
+    "oxlint": ">=1.74.0"
+  },
+  "peerDependenciesMeta": {
+    "oxlint": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

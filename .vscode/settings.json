@@ -1,0 +1,37 @@
+{
+  // Oxc extension: https://oxc.rs/docs/guide/usage/formatter/editors.html
+  // Import sort: oxfmt `sortImports` (Ultracite preset) via format-on-save
+  // Unused imports: oxlint `no-unused-vars` safe-fix via fix-all-on-save
+  "oxc.configPath": "./oxlint.config.ts",
+  "oxc.fmt.configPath": "./oxfmt.config.ts",
+
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  // Prefer ordered code actions so format (incl. sortImports) runs before lint fixes.
+  "editor.formatOnSave": false,
+  "editor.formatOnSaveMode": "file",
+  "editor.formatOnPaste": true,
+
+  "editor.codeActionsOnSave": {
+    "source.format.oxc": "always",
+    "source.fixAll.oxc": "explicit"
+  },
+
+  "[javascript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
+}
