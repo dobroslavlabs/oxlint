@@ -1,6 +1,6 @@
 {
   "name": "@dobroslavlabs/oxlint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Custom Oxlint rules and presets for JS/TS and React/JSX codebases",
   "keywords": [
     "design-system",

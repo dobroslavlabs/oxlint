@@ -1,5 +1,6 @@
 import { definePlugin } from "@oxlint/plugins";
 
+import { requireJsDoc } from "./rules/core/require-jsdoc";
 import { noNativeHtml } from "./rules/react/no-native-html";
 
 /**
@@ -16,9 +17,17 @@ export default definePlugin({
   rules: {
     // React / JSX
     "no-native-html": noNativeHtml,
-    // Core (JS/TS) — add rules here as they land
+    // Core (JS/TS)
+    "require-jsdoc": requireJsDoc,
   },
 });
+
+export {
+  DEFAULT_MIN_COMPLEXITY,
+  DEFAULT_MIN_PARAMS,
+  DEFAULT_MIN_STATEMENTS,
+  requireJsDoc,
+} from "./rules/core/require-jsdoc";
 
 export {
   HIGH_CONFIDENCE_TAGS,

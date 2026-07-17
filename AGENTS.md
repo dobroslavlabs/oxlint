@@ -17,7 +17,7 @@ Guidance for AI agents working in this repository.
 **Surfaces**
 
 - **React / JSX** — design-system oriented rules (e.g. ban native HTML)
-- **Core / JS+TS** — plain language rules (preset ready; no rules yet)
+- **Core / JS+TS** — plain language rules (e.g. require JSDoc on complex functions)
 
 React-rule messages suggest existing UI components (`<Button>`, `<Table>`, …) but stay **import-path agnostic** (never `@/components/ui/…`).
 
@@ -44,7 +44,7 @@ src/
   index.ts                      # default: plugin (meta.name: "dobroslavlabs")
   rules/
     react/no-native-html.ts     # JSX/TSX rules
-    core/                       # create when adding first JS/TS rule
+    core/                       # JS/TS rules (e.g. require-jsdoc)
   presets/
     core.ts                     # → @dobroslavlabs/oxlint/core
     react.ts                    # → @dobroslavlabs/oxlint/react (* .{jsx,tsx})
@@ -62,16 +62,25 @@ vitest.config.ts
 
 ### Package exports
 
-| Export                              | Kind                                |
-| ----------------------------------- | ----------------------------------- |
-| `@dobroslavlabs/oxlint`             | Plugin                              |
-| `@dobroslavlabs/oxlint/recommended` | Preset                              |
-| `@dobroslavlabs/oxlint/react`       | Preset (JSX/TSX override)           |
-| `@dobroslavlabs/oxlint/core`        | Preset (JS/TS; empty rules for now) |
+| Export                              | Kind                      |
+| ----------------------------------- | ------------------------- |
+| `@dobroslavlabs/oxlint`             | Plugin                    |
+| `@dobroslavlabs/oxlint/recommended` | Preset                    |
+| `@dobroslavlabs/oxlint/react`       | Preset (JSX/TSX override) |
+| `@dobroslavlabs/oxlint/core`        | Preset (JS/TS)            |
 
 Presets include `jsPlugins: ["@dobroslavlabs/oxlint"]`.
 
 ## Current rules
+
+### `dobroslavlabs/require-jsdoc` (core)
+
+- File: `src/rules/core/require-jsdoc.ts`
+- Enabled by **core** / **recommended** presets
+- Requires descriptive JSDoc on complex function declarations, named bindings, and class methods/fields
+- Defaults: `minStatements: 4`, `minParams: 3`, `minComplexity: 3`
+- Skips inline callbacks and object-literal methods
+- Options: `{ minStatements?: number; minParams?: number; minComplexity?: number }`
 
 ### `dobroslavlabs/no-native-html` (react)
 

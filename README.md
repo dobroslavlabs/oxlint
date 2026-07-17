@@ -41,12 +41,30 @@ export default defineConfig({
 | --- | --- | --- |
 | `@dobroslavlabs/oxlint/recommended` | core + react | Full set (default) |
 | `@dobroslavlabs/oxlint/react` | `**/*.{jsx,tsx}` | React/JSX rules |
-| `@dobroslavlabs/oxlint/core` | all files | Plain JS/TS rules (none yet) |
+| `@dobroslavlabs/oxlint/core` | all files | Plain JS/TS rules |
 | `@dobroslavlabs/oxlint` | — | Plugin only; enable `dobroslavlabs/*` yourself |
 
 Each preset sets `jsPlugins: ["@dobroslavlabs/oxlint"]` and turns on the matching rules.
 
 ## Rules
+
+### Core — `dobroslavlabs/require-jsdoc`
+
+Requires a **descriptive** JSDoc comment on complex functions: declarations, named `const`/`let`/`var` bindings, and class methods / fields. Inline callbacks and object-literal methods are skipped.
+
+A function is complex when any default threshold is met:
+
+| Option          | Default | Triggers when                 |
+| --------------- | ------- | ----------------------------- |
+| `minStatements` | `4`     | Top-level body statements ≥ N |
+| `minParams`     | `3`     | Parameters ≥ N                |
+| `minComplexity` | `3`     | Cyclomatic complexity ≥ N     |
+
+JSDoc that is missing, or tags-only (`@param` / `@returns` with no description text), is reported.
+
+```ts
+"dobroslavlabs/require-jsdoc": ["error", { minStatements: 5, minParams: 4 }]
+```
 
 ### React — `dobroslavlabs/no-native-html`
 
@@ -63,10 +81,6 @@ Bans high-confidence native HTML in JSX/TSX and points to existing UI components
 ```ts
 "dobroslavlabs/no-native-html": ["error", { tags: ["button", "a"] }]
 ```
-
-### Core (JS/TS)
-
-No rules yet. New ones go in `src/rules/core/` and are enabled from `@dobroslavlabs/oxlint/core`.
 
 ## Develop
 
