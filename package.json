@@ -52,6 +52,26 @@
       "import": "./dist/presets/react.js",
       "default": "./dist/presets/react.js"
     },
+    "./effect": {
+      "types": "./dist/presets/effect.d.ts",
+      "import": "./dist/presets/effect.js",
+      "default": "./dist/presets/effect.js"
+    },
+    "./bun": {
+      "types": "./dist/presets/bun.d.ts",
+      "import": "./dist/presets/bun.js",
+      "default": "./dist/presets/bun.js"
+    },
+    "./elysia": {
+      "types": "./dist/presets/elysia.d.ts",
+      "import": "./dist/presets/elysia.js",
+      "default": "./dist/presets/elysia.js"
+    },
+    "./zod": {
+      "types": "./dist/presets/zod.d.ts",
+      "import": "./dist/presets/zod.js",
+      "default": "./dist/presets/zod.js"
+    },
     "./recommended": {
       "types": "./dist/presets/recommended.d.ts",
       "import": "./dist/presets/recommended.js",

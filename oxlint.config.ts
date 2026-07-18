@@ -16,6 +16,8 @@ export default defineConfig({
     },
   ],
   rules: {
+    // Package entrypoint is an intentional public barrel.
+    "dobroslavlabs/no-index-barrels": ["error", { allow: ["src/index.ts"] }],
     // Ban `.js` / `.ts` / etc. in relative imports (tsconfig cannot enforce this).
     // https://oxc.rs/docs/guide/usage/linter/rules/import/extensions
     "import/extensions": ["error", "never"],

@@ -18,6 +18,10 @@ Guidance for AI agents working in this repository.
 
 - **React / JSX** — design-system oriented rules (e.g. ban native HTML)
 - **Core / JS+TS** — plain language rules (e.g. require JSDoc on complex functions)
+- **Effect** — Effect v4 AST hygiene (opt-in `/effect`)
+- **Elysia** — ElysiaJS best-practice hygiene (opt-in `/elysia`)
+- **Bun** — prefer Bun-native APIs (opt-in `/bun`)
+- **Zod** — Zod schema conventions (opt-in `/zod`)
 
 React-rule messages suggest existing UI components (`<Button>`, `<Table>`, …) but stay **import-path agnostic** (never `@/components/ui/…`).
 
@@ -43,11 +47,20 @@ React-rule messages suggest existing UI components (`<Button>`, `<Table>`, …) 
 src/
   index.ts                      # default: plugin (meta.name: "dobroslavlabs")
   rules/
-    react/no-native-html.ts     # JSX/TSX rules
-    core/                       # JS/TS rules (e.g. require-jsdoc)
+    react/                      # JSX/TSX + React convention rules
+    core/                       # JS/TS rules
+    effect/                     # Effect / tagged-error rules
+    elysia/                     # ElysiaJS best-practice rules
+    bun/                        # Bun-native API preference rules
+    zod/                        # Zod schema rules
+  utils/                        # shared path / AST / JSX / effect / elysia / bun helpers
   presets/
     core.ts                     # → @dobroslavlabs/oxlint/core
-    react.ts                    # → @dobroslavlabs/oxlint/react (* .{jsx,tsx})
+    react.ts                    # → @dobroslavlabs/oxlint/react
+    effect.ts                   # → @dobroslavlabs/oxlint/effect (opt-in)
+    elysia.ts                   # → @dobroslavlabs/oxlint/elysia (opt-in)
+    bun.ts                      # → @dobroslavlabs/oxlint/bun (opt-in)
+    zod.ts                      # → @dobroslavlabs/oxlint/zod (opt-in)
     recommended.ts              # extends core + react
 tests/rules/<surface>/*.test.ts
 dist/                           # generated (published)
@@ -56,7 +69,7 @@ oxfmt.config.ts
 tsconfig.json
 tsdown.config.ts
 vitest.config.ts
-.vscode/                        # Oxc extension + on-save actions
+.vscode/                        # Oxc format + on-save actions
 .github/workflows/ci.yml
 ```
 
@@ -65,38 +78,112 @@ vitest.config.ts
 | Export                              | Kind                      |
 | ----------------------------------- | ------------------------- |
 | `@dobroslavlabs/oxlint`             | Plugin                    |
-| `@dobroslavlabs/oxlint/recommended` | Preset                    |
+| `@dobroslavlabs/oxlint/recommended` | Preset (core + react)     |
 | `@dobroslavlabs/oxlint/react`       | Preset (JSX/TSX override) |
 | `@dobroslavlabs/oxlint/core`        | Preset (JS/TS)            |
+| `@dobroslavlabs/oxlint/effect`      | Preset (Effect; opt-in)   |
+| `@dobroslavlabs/oxlint/elysia`      | Preset (Elysia; opt-in)   |
+| `@dobroslavlabs/oxlint/bun`         | Preset (Bun; opt-in)      |
+| `@dobroslavlabs/oxlint/zod`         | Preset (Zod; opt-in)      |
 
 Presets include `jsPlugins: ["@dobroslavlabs/oxlint"]`.
 
 ## Current rules
 
-### `dobroslavlabs/require-jsdoc` (core)
+### Core (enabled by **core** / **recommended**)
 
-- File: `src/rules/core/require-jsdoc.ts`
-- Enabled by **core** / **recommended** presets
-- Requires descriptive JSDoc on complex function declarations, named bindings, and class methods/fields
-- Defaults: `minStatements: 4`, `minParams: 3`, `minComplexity: 3`
-- Skips inline callbacks and object-literal methods
-- Options: `{ minStatements?: number; minParams?: number; minComplexity?: number }`
+| Rule | File | Notes |
+| --- | --- | --- |
+| `require-jsdoc` | `rules/core/require-jsdoc.ts` | Defaults: `minStatements: 4`, `minParams: 3`, `minComplexity: 3` |
+| `no-double-type-assertion` | `rules/core/no-double-type-assertion.ts` | Options: `{ allow?: string[] }` |
+| `no-response-json-type-assertion` | `rules/core/no-response-json-type-assertion.ts` | Options: `{ allow?: string[] }` |
+| `no-dom-target-type-assertion` | `rules/core/no-dom-target-type-assertion.ts` | Options: `{ allow?: string[] }` |
+| `no-direct-process-env` | `rules/core/no-direct-process-env.ts` | Options: `{ allowKeys?, allow? }` |
+| `no-index-barrels` | `rules/core/no-index-barrels.ts` | Options: `{ allow?: string[] }` (package entrypoints) |
+| `no-index-imports` | `rules/core/no-index-imports.ts` | Options: `{ allow?: string[] }` |
+| `no-pure-re-export-files` | `rules/core/no-pure-re-export-files.ts` | Options: `{ allow?: string[] }` |
+| `no-forbidden-imports` | `rules/core/no-forbidden-imports.ts` | Options: `{ paths?, patterns?, allow? }` (no-op until configured) |
 
-### `dobroslavlabs/no-native-html` (react)
+### React (enabled by **react** / **recommended**)
 
-- File: `src/rules/react/no-native-html.ts`
-- Enabled by **react** / **recommended** presets (override: `**/*.{jsx,tsx}`)
-- Default tags: `HIGH_CONFIDENCE_TAGS` (no `div` / `span` by default)
-- Allows PascalCase and `Foo.Bar`
-- Messages use `SUGGESTED_COMPONENTS` / `suggestComponent`
-- Options: `{ tags?: string[] }`
+| Rule | File | Scope |
+| --- | --- | --- |
+| `no-native-html` | `rules/react/no-native-html.ts` | `**/*.{jsx,tsx}`; options `{ tags? }` |
+| `no-react-namespace` | `rules/react/no-react-namespace.ts` | all files |
+| `component-file-name-match` | `rules/react/component-file-name-match.ts` | `**/*.{jsx,tsx}` |
+| `no-multi-component-files` | `rules/react/no-multi-component-files.ts` | `**/*.{jsx,tsx}` |
+| `no-jsx-*` / `no-render-helper-*` | `rules/react/no-jsx-*.ts` etc. | `**/*.{jsx,tsx}`; JSX hygiene family |
+| `hook-file-name-match` | `rules/react/hook-file-name-match.ts` | all files (targets `use-*.ts(x)`) |
+| `no-multi-hook-files` | `rules/react/no-multi-hook-files.ts` | all files (targets `use-*.ts(x)`) |
+
+### Effect (enabled by **effect** only — not in recommended)
+
+| Rule | File | Notes |
+| --- | --- | --- |
+| `no-run-promise-in-domain` | `rules/effect/no-run-promise-in-domain.ts` | Boundary `allow` defaults (`/routes/`, `/runtime/`, …) |
+| `no-run-promise-in-effect-tests` | `rules/effect/no-run-promise-in-effect-tests.ts` | Prefer `@effect/vitest` `it.effect` |
+| `no-run-effect-inside-effect` | `rules/effect/no-run-effect-inside-effect.ts` | No runners inside `Effect.gen` / `Effect.fn` |
+| `no-try-catch-in-effect-gen` | `rules/effect/no-try-catch-in-effect-gen.ts` | Use `Effect.try` / `catchTag` |
+| `prefer-return-yield-star` | `rules/effect/prefer-return-yield-star.ts` | Terminal `yield*` → `return yield*` |
+| `no-outdated-effect-api` | `rules/effect/no-outdated-effect-api.ts` | Curated v3 denylist (`apis` option) |
+| `no-effect-run-sync-at-module-scope` | `rules/effect/no-effect-run-sync-at-module-scope.ts` | No top-level `runSync` |
+| `no-singleton-service-export` | `rules/effect/no-singleton-service-export.ts` | No `export const xService = new …` |
+| `require-tagged-error-class` | `rules/effect/require-tagged-error-class.ts` | Prefer `Schema.TaggedErrorClass` |
+| `require-tagged-error-message` | `rules/effect/require-tagged-error-message.ts` | Require `message` on TaggedErrorClass schema |
+| `no-effect-wrapper-helpers` | `rules/effect/no-effect-wrapper-helpers.ts` | Ban unwrap / fromResult bridges |
+| `no-multiple-effect-provide` | `rules/effect/no-multiple-effect-provide.ts` | Prefer composed Layers |
+| `prefer-effect-fn` | `rules/effect/prefer-effect-fn.ts` | Prefer `Effect.fn("Name")` over bare gen |
+| `no-tagged-error-instanceof` | `rules/effect/no-tagged-error-instanceof.ts` | Options: `{ suffix?, allow? }` |
+| `no-generic-error-in-fail` | `rules/effect/no-generic-error-in-fail.ts` | Options: `{ methods?, allow? }` |
+
+### Zod (enabled by **zod** only — not in recommended)
+
+| Rule | File | Notes |
+| --- | --- | --- |
+| `zod-modern-format-validators` | `rules/zod/zod-modern-format-validators.ts` | `z.string().email()` → `z.email()` |
+| `zod-schema-naming` | `rules/zod/zod-schema-naming.ts` | Exported `*Schema` PascalCase |
+
+### Elysia (enabled by **elysia** only — not in recommended)
+
+Gated to files that import `elysia` / `elysia/*`.
+
+| Rule | File | Notes |
+| --- | --- | --- |
+| `no-context-param` | `rules/elysia/no-context-param.ts` | Destructure handler fields |
+| `prefer-status-helper` | `rules/elysia/prefer-status-helper.ts` | Prefer `status()` over `set.status` |
+| `require-route-schema` | `rules/elysia/require-route-schema.ts` | Default methods: post/put/patch; honors guard/group |
+| `require-plugin-name` | `rules/elysia/require-plugin-name.ts` | Exported plugins only; skip `.listen` / entry allowlist |
+| `no-functional-plugin-callback` | `rules/elysia/no-functional-plugin-callback.ts` | Prefer instance plugins |
+| `no-controller-context-class` | `rules/elysia/no-controller-context-class.ts` | No `Context` on class methods |
+| `prefer-throw-status` | `rules/elysia/prefer-throw-status.ts` | Prefer `status()` throws |
+| `no-cookie-undefined-check` | `rules/elysia/no-cookie-undefined-check.ts` | Check `.value` (`?.` / `&&` covered) |
+| `require-response-schema` | `rules/elysia/require-response-schema.ts` | Bare `status()` only (not `res.status`) |
+
+### Bun (enabled by **bun** only — not in recommended)
+
+Opt-in for Bun apps (no import gate). Does not ban `node:fs` directory APIs.
+
+| Rule | File | Notes |
+| --- | --- | --- |
+| `prefer-bun-file-read` | `rules/bun/prefer-bun-file-read.ts` | `readFile*` → `Bun.file` |
+| `prefer-bun-write` | `rules/bun/prefer-bun-write.ts` | `writeFile*` → `Bun.write` |
+| `prefer-bun-spawn` | `rules/bun/prefer-bun-spawn.ts` | spawn/fork/execFile → `Bun.spawn*` |
+| `prefer-import-meta-paths` | `rules/bun/prefer-import-meta-paths.ts` | `__dirname` / `__filename` |
+| `no-node-http-server` | `rules/bun/no-node-http-server.ts` | Ban `createServer` |
+| `prefer-bun-sqlite` | `rules/bun/prefer-bun-sqlite.ts` | Defaults: better-sqlite3, sqlite3, node:sqlite |
+| `prefer-bun-sqlite-strict` | `rules/bun/prefer-bun-sqlite-strict.ts` | `{ strict: true }` |
+| `prefer-bun-shell` | `rules/bun/prefer-bun-shell.ts` | execa / `exec*` shell strings |
+| `prefer-response-json` | `rules/bun/prefer-response-json.ts` | Prefer `Response.json` |
+| `no-bun-sleep-sync-in-async` | `rules/bun/no-bun-sleep-sync-in-async.ts` | Prefer `await Bun.sleep` |
+
+Shared helpers live in `src/utils/{path,ast,jsx,effect,elysia,bun}.ts`. Most convention rules accept `{ allow?: string[] }` path substrings. Pair `/effect` with `@effect/language-service` for type-aware checks.
 
 ## How to add a new rule
 
-1. Folder: `src/rules/react/<name>.ts` or `src/rules/core/<name>.ts`
+1. Folder: `src/rules/react/<name>.ts`, `src/rules/core/<name>.ts`, `src/rules/effect/<name>.ts`, `src/rules/elysia/<name>.ts`, `src/rules/bun/<name>.ts`, or `src/rules/zod/<name>.ts`
 2. `defineRule` with `createOnce` + `before`/`after` when useful
 3. Register in `src/index.ts` → `rules`
-4. Enable in the matching preset (React rules stay inside the `**/*.{jsx,tsx}` override)
+4. Enable in the matching preset (JSX-only rules stay inside the `**/*.{jsx,tsx}` override; hook file-shape rules may sit at the react preset root; Effect/Elysia/Bun/Zod rules go in `/effect`, `/elysia`, `/bun`, or `/zod`, not `/recommended`)
 5. Add `tests/rules/<surface>/<name>.test.ts`
 6. Export public helpers from `src/index.ts` only if needed
 7. Update `README.md`
@@ -108,6 +195,7 @@ Presets include `jsPlugins: ["@dobroslavlabs/oxlint"]`.
 - React messages: point at existing UI components by name (`<Button>`), never import paths
 - Sensible defaults; options for overrides
 - Don’t put JSX-only rules in the **core** preset
+- Don’t put Zod, Effect, Elysia, or Bun rules in **core** / **recommended** — use `/zod`, `/effect`, `/elysia`, and `/bun`
 
 ## How to add tests
 

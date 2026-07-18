@@ -309,6 +309,8 @@ export const requireJsDoc = defineRule({
           minParams: option?.minParams ?? DEFAULT_MIN_PARAMS,
           minComplexity: option?.minComplexity ?? DEFAULT_MIN_COMPLEXITY,
         };
+        // oxlint-disable-next-line unicorn/no-useless-undefined
+        return undefined;
       },
       FunctionDeclaration: check,
       FunctionExpression: check,

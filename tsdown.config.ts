@@ -11,6 +11,10 @@ export default defineConfig({
     "src/index.ts",
     "src/presets/core.ts",
     "src/presets/react.ts",
+    "src/presets/effect.ts",
+    "src/presets/elysia.ts",
+    "src/presets/bun.ts",
+    "src/presets/zod.ts",
     "src/presets/recommended.ts",
   ],
   // TypeScript 7 dts emit logs an experimental-API warning; keep build green until TS7 stabilizes.
