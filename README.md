@@ -1,11 +1,12 @@
 # @dobroslavlabs/oxlint
 
-Custom [Oxlint](https://oxc.rs/docs/guide/usage/linter) **JS plugin + Ultracite-style presets** for JS/TS and React/JSX.
+Custom [Oxlint](https://oxc.rs/docs/guide/usage/linter) **JS plugin + Ultracite-style presets** for JS/TS, React/JSX, Effect, Elysia, Bun, and Zod.
 
-- **Package:** [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint)
+- **Package:** [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint) (`0.1.2`)
 - **Repo:** [github.com/dobroslavlabs/oxlint](https://github.com/dobroslavlabs/oxlint)
 - **Author:** [Dobroslav Radosavljevic](https://github.com/dobroslavlabs)
 - **Rule IDs:** `dobroslavlabs/<rule>`
+- **Changelog:** [CHANGELOG.md](./CHANGELOG.md)
 
 ## Quick start
 
@@ -236,4 +237,4 @@ bun run pack:dry   # check + npm pack --dry-run
 bun run release    # npm publish --access public
 ```
 
-`prepublishOnly` runs `check`; `prepack` runs `build`.
+`prepublishOnly` runs `check`; `prepack` runs `build`. See [CHANGELOG.md](./CHANGELOG.md) for release notes.

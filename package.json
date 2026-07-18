@@ -1,17 +1,22 @@
 {
   "name": "@dobroslavlabs/oxlint",
-  "version": "0.1.1",
-  "description": "Custom Oxlint rules and presets for JS/TS and React/JSX codebases",
+  "version": "0.1.2",
+  "description": "Custom Oxlint JS plugin and Ultracite-style presets for JS/TS, React, Effect, Elysia, Bun, and Zod",
   "keywords": [
+    "bun",
     "design-system",
     "dobroslavlabs",
+    "effect",
+    "elysia",
     "eslint",
     "jsx",
     "linter",
     "oxlint",
     "plugin",
     "preset",
-    "react"
+    "react",
+    "typescript",
+    "zod"
   ],
   "homepage": "https://github.com/dobroslavlabs/oxlint#readme",
   "bugs": {
@@ -27,6 +32,7 @@
     "url": "git+https://github.com/dobroslavlabs/oxlint.git"
   },
   "files": [
+    "CHANGELOG.md",
     "dist",
     "LICENSE",
     "README.md"
