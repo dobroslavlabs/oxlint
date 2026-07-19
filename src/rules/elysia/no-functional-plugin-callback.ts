@@ -1,7 +1,12 @@
 import { defineRule } from "@oxlint/plugins";
 
-import { getCallName, isFunctionLike, unwrapExpression } from "../../utils/ast";
-import { programImportsElysia } from "../../utils/elysia";
+import { isFunctionLike, unwrapExpression } from "../../utils/ast";
+import {
+  getUseCallReceiver,
+  isEffectServiceUseReceiver,
+  isElysiaInstanceExpression,
+  programImportsElysia,
+} from "../../utils/elysia";
 import { isTestFile, matchesAllow } from "../../utils/path";
 
 export type NoFunctionalPluginCallbackOptions = [
@@ -13,7 +18,9 @@ export type NoFunctionalPluginCallbackOptions = [
 
 /**
  * Prefer `new Elysia()` plugin instances over `.use((app) => app…)` callbacks.
- * Gated to files that import `elysia`.
+ * Gated to files that import `elysia`. Only reports when the `.use` receiver is
+ * an Elysia instance (`new Elysia…` or a same-file binding thereof) — not
+ * unrelated helpers such as Effect `Service.use`.
  */
 export const noFunctionalPluginCallback = defineRule({
   createOnce(context) {
@@ -34,11 +41,18 @@ export const noFunctionalPluginCallback = defineRule({
         return undefined;
       },
       CallExpression(node) {
-        const callName = getCallName(node);
-        const leaf = callName?.split(".").at(-1);
-        if (leaf !== "use") {
+        const receiver = getUseCallReceiver(node);
+        if (!receiver) {
           return;
         }
+        // Defense in depth: never flag Effect Service.use / Context.Service.use
+        if (isEffectServiceUseReceiver(receiver)) {
+          return;
+        }
+        if (!isElysiaInstanceExpression(receiver)) {
+          return;
+        }
+
         const [first] = node.arguments;
         if (!first || first.type === "SpreadElement") {
           return;

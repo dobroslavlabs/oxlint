@@ -2,6 +2,12 @@
 
 All notable changes to [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint) are documented here.
 
+## [0.1.3] — 2026-07-19
+
+### Fixed
+
+- `no-functional-plugin-callback`: only flag `.use((app) => …)` on Elysia instances (`new Elysia…` / same-file bindings), not Effect `Service.use` / `Context.Service.use` in files that import `elysia`
+
 ## [0.1.2] — 2026-07-19
 
 ### Added

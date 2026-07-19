@@ -2,7 +2,7 @@
 
 Custom [Oxlint](https://oxc.rs/docs/guide/usage/linter) **JS plugin + Ultracite-style presets** for JS/TS, React/JSX, Effect, Elysia, Bun, and Zod.
 
-- **Package:** [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint) (`0.1.2`)
+- **Package:** [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint) (`0.1.3`)
 - **Repo:** [github.com/dobroslavlabs/oxlint](https://github.com/dobroslavlabs/oxlint)
 - **Author:** [Dobroslav Radosavljevic](https://github.com/dobroslavlabs)
 - **Rule IDs:** `dobroslavlabs/<rule>`

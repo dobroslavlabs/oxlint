@@ -425,6 +425,85 @@ export const isNewElysiaExpression = (
   return callee?.type === "Identifier" && callee.name === "Elysia";
 };
 
+/**
+ * True when expression is (or same-file-resolves to) a `new Elysia(...)` chain.
+ * Walks method-call chains (`new Elysia().get().use`) and identifier bindings.
+ */
+export const isElysiaInstanceExpression = (
+  node: ESTree.Node | null | undefined,
+  seen: Set<ESTree.Node> = new Set<ESTree.Node>()
+): boolean => {
+  const expression = unwrapExpression(node as ESTree.Expression);
+  if (!expression || seen.has(expression)) {
+    return false;
+  }
+  seen.add(expression);
+
+  if (isNewElysiaExpression(expression)) {
+    return true;
+  }
+
+  // Method chain: expr.method(...) → check expr
+  if (expression.type === "CallExpression") {
+    const callee = unwrapExpression(expression.callee);
+    if (callee?.type === "MemberExpression") {
+      return isElysiaInstanceExpression(
+        callee.object as ESTree.Expression,
+        seen
+      );
+    }
+    return false;
+  }
+
+  if (expression.type === "Identifier") {
+    const init = resolveIdentifierInit(expression);
+    if (init && init !== expression) {
+      return isElysiaInstanceExpression(init, seen);
+    }
+    return false;
+  }
+
+  return false;
+};
+
+/**
+ * Effect-style `SomethingService.use` / `Context.Service.use` receivers.
+ * Defense in depth — never treat these as Elysia `.use` plugin callbacks.
+ */
+export const isEffectServiceUseReceiver = (
+  node: ESTree.Node | null | undefined
+): boolean => {
+  const expression = unwrapExpression(node as ESTree.Expression);
+  if (!expression) {
+    return false;
+  }
+
+  if (expression.type === "Identifier") {
+    return expression.name.endsWith("Service");
+  }
+
+  if (expression.type === "MemberExpression") {
+    const property = getStaticPropertyName(expression.property);
+    return property === "Service" || Boolean(property?.endsWith("Service"));
+  }
+
+  return false;
+};
+
+/** Object expression of a `.use(...)` member call, if any. */
+export const getUseCallReceiver = (
+  node: ESTree.CallExpression
+): ESTree.Expression | null => {
+  const callee = unwrapExpression(node.callee);
+  if (callee?.type !== "MemberExpression") {
+    return null;
+  }
+  if (getStaticPropertyName(callee.property) !== "use") {
+    return null;
+  }
+  return unwrapExpression(callee.object as ESTree.Expression);
+};
+
 /** True when `new Elysia({ name: "…" })` is present. */
 export const elysiaOptionsHasName = (node: ESTree.NewExpression): boolean => {
   const [first] = node.arguments;
