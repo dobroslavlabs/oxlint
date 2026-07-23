@@ -175,9 +175,9 @@ tester.run("no-router-href", noRouterHref, {
       errors: [{ messageId: "routerHref" }],
     },
     {
-      name: "javascript: pseudo URL banned",
+      name: "data: URL banned (not an allowed external scheme)",
       ...tsx,
-      code: `${rr}const A = () => <Link href="javascript:void(0)">x</Link>`,
+      code: `${rr}const A = () => <Link href="data:text/plain,hi">x</Link>`,
       errors: [{ messageId: "routerHref" }],
     },
   ],

@@ -2,7 +2,7 @@
 
 All notable changes to [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint) are documented here.
 
-## [Unreleased]
+## [0.1.4] — 2026-07-23
 
 ### Added
 

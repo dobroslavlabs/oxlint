@@ -8,7 +8,7 @@ Guidance for AI agents working in this repository.
 
 |                    |                                                   |
 | ------------------ | ------------------------------------------------- |
-| Package            | `@dobroslavlabs/oxlint` (`0.1.3`)                 |
+| Package            | `@dobroslavlabs/oxlint` (`0.1.4`)                 |
 | Repo               | https://github.com/dobroslavlabs/oxlint           |
 | Author             | Dobroslav Radosavljevic                           |
 | Plugin `meta.name` | `dobroslavlabs` → rule IDs `dobroslavlabs/<rule>` |
