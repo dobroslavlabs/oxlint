@@ -2,6 +2,12 @@
 
 All notable changes to [`@dobroslavlabs/oxlint`](https://www.npmjs.com/package/@dobroslavlabs/oxlint) are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Opt-in preset `@dobroslavlabs/oxlint/tanstack-router` — super-strict typed navigation rules (`no-dynamic-router-to`, `no-router-href`, `no-relative-router-to-without-from`, `no-router-type-assertion`, `require-router-hook-from`, `no-imperative-location-navigation`)
+
 ## [0.1.3] — 2026-07-19
 
 ### Fixed

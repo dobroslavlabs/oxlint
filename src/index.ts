@@ -54,6 +54,12 @@ import { noMultiHookFiles } from "./rules/react/no-multi-hook-files";
 import { noNativeHtml } from "./rules/react/no-native-html";
 import { noReactNamespace } from "./rules/react/no-react-namespace";
 import { noRenderHelperFunctionsInComponents } from "./rules/react/no-render-helper-functions-in-components";
+import { noDynamicRouterTo } from "./rules/tanstack-router/no-dynamic-router-to";
+import { noImperativeLocationNavigation } from "./rules/tanstack-router/no-imperative-location-navigation";
+import { noRelativeRouterToWithoutFrom } from "./rules/tanstack-router/no-relative-router-to-without-from";
+import { noRouterHref } from "./rules/tanstack-router/no-router-href";
+import { noRouterTypeAssertion } from "./rules/tanstack-router/no-router-type-assertion";
+import { requireRouterHookFrom } from "./rules/tanstack-router/require-router-hook-from";
 import { zodModernFormatValidators } from "./rules/zod/zod-modern-format-validators";
 import { zodSchemaNaming } from "./rules/zod/zod-schema-naming";
 
@@ -61,9 +67,9 @@ import { zodSchemaNaming } from "./rules/zod/zod-schema-naming";
  * Custom Oxlint JS plugin (`dobroslavlabs/*` rules).
  *
  * Prefer presets (`@dobroslavlabs/oxlint/react`, `/core`, `/effect`, `/elysia`,
- * `/bun`, `/zod`, `/recommended`) so rules are enabled with the right file scopes.
- * Import this entry only when you want to register the plugin yourself and pick
- * rules manually.
+ * `/bun`, `/zod`, `/tanstack-router`, `/recommended`) so rules are enabled with
+ * the right file scopes. Import this entry only when you want to register the
+ * plugin yourself and pick rules manually.
  */
 export default definePlugin({
   meta: {
@@ -79,11 +85,13 @@ export default definePlugin({
     "no-direct-process-env": noDirectProcessEnv,
     "no-dom-target-type-assertion": noDomTargetTypeAssertion,
     "no-double-type-assertion": noDoubleTypeAssertion,
+    "no-dynamic-router-to": noDynamicRouterTo,
     "no-effect-run-sync-at-module-scope": noEffectRunSyncAtModuleScope,
     "no-effect-wrapper-helpers": noEffectWrapperHelpers,
     "no-forbidden-imports": noForbiddenImports,
     "no-functional-plugin-callback": noFunctionalPluginCallback,
     "no-generic-error-in-fail": noGenericErrorInFail,
+    "no-imperative-location-navigation": noImperativeLocationNavigation,
     "no-index-barrels": noIndexBarrels,
     "no-index-imports": noIndexImports,
     "no-jsx-iife-in-components": noJsxIifeInComponents,
@@ -99,9 +107,12 @@ export default definePlugin({
     "no-outdated-effect-api": noOutdatedEffectApi,
     "no-pure-re-export-files": noPureReExportFiles,
     "no-react-namespace": noReactNamespace,
+    "no-relative-router-to-without-from": noRelativeRouterToWithoutFrom,
     "no-render-helper-functions-in-components":
       noRenderHelperFunctionsInComponents,
     "no-response-json-type-assertion": noResponseJsonTypeAssertion,
+    "no-router-href": noRouterHref,
+    "no-router-type-assertion": noRouterTypeAssertion,
     "no-run-effect-inside-effect": noRunEffectInsideEffect,
     "no-run-promise-in-domain": noRunPromiseInDomain,
     "no-run-promise-in-effect-tests": noRunPromiseInEffectTests,
@@ -124,6 +135,7 @@ export default definePlugin({
     "require-plugin-name": requirePluginName,
     "require-response-schema": requireResponseSchema,
     "require-route-schema": requireRouteSchema,
+    "require-router-hook-from": requireRouterHookFrom,
     "require-tagged-error-class": requireTaggedErrorClass,
     "require-tagged-error-message": requireTaggedErrorMessage,
     "zod-modern-format-validators": zodModernFormatValidators,
@@ -217,3 +229,10 @@ export {
 } from "./rules/react/no-native-html";
 export { noReactNamespace } from "./rules/react/no-react-namespace";
 export { noRenderHelperFunctionsInComponents } from "./rules/react/no-render-helper-functions-in-components";
+export { noDynamicRouterTo } from "./rules/tanstack-router/no-dynamic-router-to";
+export { noImperativeLocationNavigation } from "./rules/tanstack-router/no-imperative-location-navigation";
+export { noRelativeRouterToWithoutFrom } from "./rules/tanstack-router/no-relative-router-to-without-from";
+export { noRouterHref } from "./rules/tanstack-router/no-router-href";
+export { noRouterTypeAssertion } from "./rules/tanstack-router/no-router-type-assertion";
+export { requireRouterHookFrom } from "./rules/tanstack-router/require-router-hook-from";
+export { TANSTACK_ROUTER_MODULES } from "./utils/tanstack-router";

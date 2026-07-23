@@ -34,9 +34,10 @@ import effect from "@dobroslavlabs/oxlint/effect"; // Effect (opt-in)
 import elysia from "@dobroslavlabs/oxlint/elysia"; // Elysia (opt-in)
 import bun from "@dobroslavlabs/oxlint/bun"; // Bun (opt-in)
 import zod from "@dobroslavlabs/oxlint/zod"; // Zod (opt-in)
+import tanstackRouter from "@dobroslavlabs/oxlint/tanstack-router"; // TanStack Router (opt-in)
 
 export default defineConfig({
-  extends: [core, react, effect, elysia, bun, zod],
+  extends: [core, react, effect, elysia, bun, zod, tanstackRouter],
 });
 ```
 
@@ -51,9 +52,10 @@ export default defineConfig({
 | `@dobroslavlabs/oxlint/elysia` | all files | ElysiaJS best-practice rules (opt-in) |
 | `@dobroslavlabs/oxlint/bun` | all files | Prefer Bun-native APIs (opt-in) |
 | `@dobroslavlabs/oxlint/zod` | all files | Zod schema rules (opt-in) |
+| `@dobroslavlabs/oxlint/tanstack-router` | all files | TanStack Router typed-nav rules (opt-in) |
 | `@dobroslavlabs/oxlint` | — | Plugin only; enable `dobroslavlabs/*` yourself |
 
-Each preset sets `jsPlugins: ["@dobroslavlabs/oxlint"]` and turns on the matching rules. `/effect`, `/elysia`, `/bun`, and `/zod` are **not** included in `/recommended`.
+Each preset sets `jsPlugins: ["@dobroslavlabs/oxlint"]` and turns on the matching rules. `/effect`, `/elysia`, `/bun`, `/zod`, and `/tanstack-router` are **not** included in `/recommended`.
 
 ## Rules
 
@@ -208,6 +210,27 @@ import bun from "@dobroslavlabs/oxlint/bun";
 
 export default defineConfig({
   extends: [recommended, bun],
+});
+```
+
+### TanStack Router (opt-in — `@dobroslavlabs/oxlint/tanstack-router`)
+
+Super-strict typed navigation. Rules only run in files that `import` from `@tanstack/react-router`, `@tanstack/solid-router`, or Start re-exports. Prefer string-literal `to` + `params`/`search`, or typed `linkOptions` (spread / pass-through).
+
+| Rule | Summary |
+| --- | --- |
+| `no-dynamic-router-to` | Ban non-literal `to` (templates with `${}`, concat, variables) on `Link` / `Navigate` / `navigate` / `redirect` / `linkOptions` / `router.navigate` |
+| `no-router-href` | Ban `href` except external URL literals (`http(s):`, `mailto:`, `tel:`, `//`) |
+| `no-relative-router-to-without-from` | Relative `to` (`.`, `..`, non-`/` paths) requires `from` |
+| `no-router-type-assertion` | Ban casts / annotations / generics that bypass router inference on `to`/`from` and hook returns |
+| `require-router-hook-from` | Bare `useNavigate` / `useParams` / `useSearch` / … need `from` or `strict: false` (`Route.useX()` OK) |
+| `no-imperative-location-navigation` | Ban `location` / `history` / `router.history` for in-app navigation |
+
+```ts
+import tanstackRouter from "@dobroslavlabs/oxlint/tanstack-router";
+
+export default defineConfig({
+  extends: [recommended, tanstackRouter],
 });
 ```
 

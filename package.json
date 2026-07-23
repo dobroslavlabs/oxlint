@@ -1,7 +1,7 @@
 {
   "name": "@dobroslavlabs/oxlint",
   "version": "0.1.3",
-  "description": "Custom Oxlint JS plugin and Ultracite-style presets for JS/TS, React, Effect, Elysia, Bun, and Zod",
+  "description": "Custom Oxlint JS plugin and Ultracite-style presets for JS/TS, React, Effect, Elysia, Bun, Zod, and TanStack Router",
   "keywords": [
     "bun",
     "design-system",
@@ -15,6 +15,7 @@
     "plugin",
     "preset",
     "react",
+    "tanstack-router",
     "typescript",
     "zod"
   ],
@@ -77,6 +78,11 @@
       "types": "./dist/presets/zod.d.ts",
       "import": "./dist/presets/zod.js",
       "default": "./dist/presets/zod.js"
+    },
+    "./tanstack-router": {
+      "types": "./dist/presets/tanstack-router.d.ts",
+      "import": "./dist/presets/tanstack-router.js",
+      "default": "./dist/presets/tanstack-router.js"
     },
     "./recommended": {
       "types": "./dist/presets/recommended.d.ts",

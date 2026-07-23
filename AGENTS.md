@@ -23,6 +23,7 @@ Guidance for AI agents working in this repository.
 - **Elysia** — ElysiaJS best-practice hygiene (opt-in `/elysia`)
 - **Bun** — prefer Bun-native APIs (opt-in `/bun`)
 - **Zod** — Zod schema conventions (opt-in `/zod`)
+- **TanStack Router** — super-strict typed navigation (opt-in `/tanstack-router`)
 
 React-rule messages suggest existing UI components (`<Button>`, `<Table>`, …) but stay **import-path agnostic** (never `@/components/ui/…`).
 
@@ -54,7 +55,8 @@ src/
     elysia/                     # ElysiaJS best-practice rules
     bun/                        # Bun-native API preference rules
     zod/                        # Zod schema rules
-  utils/                        # shared path / AST / JSX / effect / elysia / bun helpers
+    tanstack-router/            # TanStack Router typed-nav rules
+  utils/                        # shared path / AST / JSX / effect / elysia / bun / tanstack-router helpers
   presets/
     core.ts                     # → @dobroslavlabs/oxlint/core
     react.ts                    # → @dobroslavlabs/oxlint/react
@@ -62,6 +64,7 @@ src/
     elysia.ts                   # → @dobroslavlabs/oxlint/elysia (opt-in)
     bun.ts                      # → @dobroslavlabs/oxlint/bun (opt-in)
     zod.ts                      # → @dobroslavlabs/oxlint/zod (opt-in)
+    tanstack-router.ts          # → @dobroslavlabs/oxlint/tanstack-router (opt-in)
     recommended.ts              # extends core + react
 tests/rules/<surface>/*.test.ts
 dist/                           # generated (published)
@@ -76,16 +79,17 @@ vitest.config.ts
 
 ### Package exports
 
-| Export                              | Kind                      |
-| ----------------------------------- | ------------------------- |
-| `@dobroslavlabs/oxlint`             | Plugin                    |
-| `@dobroslavlabs/oxlint/recommended` | Preset (core + react)     |
-| `@dobroslavlabs/oxlint/react`       | Preset (JSX/TSX override) |
-| `@dobroslavlabs/oxlint/core`        | Preset (JS/TS)            |
-| `@dobroslavlabs/oxlint/effect`      | Preset (Effect; opt-in)   |
-| `@dobroslavlabs/oxlint/elysia`      | Preset (Elysia; opt-in)   |
-| `@dobroslavlabs/oxlint/bun`         | Preset (Bun; opt-in)      |
-| `@dobroslavlabs/oxlint/zod`         | Preset (Zod; opt-in)      |
+| Export                                  | Kind                             |
+| --------------------------------------- | -------------------------------- |
+| `@dobroslavlabs/oxlint`                 | Plugin                           |
+| `@dobroslavlabs/oxlint/recommended`     | Preset (core + react)            |
+| `@dobroslavlabs/oxlint/react`           | Preset (JSX/TSX override)        |
+| `@dobroslavlabs/oxlint/core`            | Preset (JS/TS)                   |
+| `@dobroslavlabs/oxlint/effect`          | Preset (Effect; opt-in)          |
+| `@dobroslavlabs/oxlint/elysia`          | Preset (Elysia; opt-in)          |
+| `@dobroslavlabs/oxlint/bun`             | Preset (Bun; opt-in)             |
+| `@dobroslavlabs/oxlint/zod`             | Preset (Zod; opt-in)             |
+| `@dobroslavlabs/oxlint/tanstack-router` | Preset (TanStack Router; opt-in) |
 
 Presets include `jsPlugins: ["@dobroslavlabs/oxlint"]`.
 
@@ -177,14 +181,27 @@ Opt-in for Bun apps (no import gate). Does not ban `node:fs` directory APIs.
 | `prefer-response-json` | `rules/bun/prefer-response-json.ts` | Prefer `Response.json` |
 | `no-bun-sleep-sync-in-async` | `rules/bun/no-bun-sleep-sync-in-async.ts` | Prefer `await Bun.sleep` |
 
-Shared helpers live in `src/utils/{path,ast,jsx,effect,elysia,bun}.ts`. Most convention rules accept `{ allow?: string[] }` path substrings. Pair `/effect` with `@effect/language-service` for type-aware checks.
+### TanStack Router (enabled by **tanstack-router** only — not in recommended)
+
+Gated to files that import `@tanstack/react-router`, `@tanstack/solid-router`, or Start re-exports. Super-strict: `to` must be a static string literal.
+
+| Rule | File | Notes |
+| --- | --- | --- |
+| `no-dynamic-router-to` | `rules/tanstack-router/no-dynamic-router-to.ts` | Ban non-literal `to` (templates/concat/vars) |
+| `no-router-href` | `rules/tanstack-router/no-router-href.ts` | Ban `href` except external URL literals |
+| `no-relative-router-to-without-from` | `rules/tanstack-router/no-relative-router-to-without-from.ts` | Relative `to` requires `from` |
+| `no-router-type-assertion` | `rules/tanstack-router/no-router-type-assertion.ts` | Ban casts that bypass router inference |
+| `require-router-hook-from` | `rules/tanstack-router/require-router-hook-from.ts` | Bare hooks need `from` / `strict: false` |
+| `no-imperative-location-navigation` | `rules/tanstack-router/no-imperative-location-navigation.ts` | Ban `location` / `history` navigation |
+
+Shared helpers live in `src/utils/{path,ast,jsx,effect,elysia,bun,tanstack-router}.ts`. Most convention rules accept `{ allow?: string[] }` path substrings. Pair `/effect` with `@effect/language-service` for type-aware checks.
 
 ## How to add a new rule
 
-1. Folder: `src/rules/react/<name>.ts`, `src/rules/core/<name>.ts`, `src/rules/effect/<name>.ts`, `src/rules/elysia/<name>.ts`, `src/rules/bun/<name>.ts`, or `src/rules/zod/<name>.ts`
+1. Folder: `src/rules/react/<name>.ts`, `src/rules/core/<name>.ts`, `src/rules/effect/<name>.ts`, `src/rules/elysia/<name>.ts`, `src/rules/bun/<name>.ts`, `src/rules/zod/<name>.ts`, or `src/rules/tanstack-router/<name>.ts`
 2. `defineRule` with `createOnce` + `before`/`after` when useful
 3. Register in `src/index.ts` → `rules`
-4. Enable in the matching preset (JSX-only rules stay inside the `**/*.{jsx,tsx}` override; hook file-shape rules may sit at the react preset root; Effect/Elysia/Bun/Zod rules go in `/effect`, `/elysia`, `/bun`, or `/zod`, not `/recommended`)
+4. Enable in the matching preset (JSX-only rules stay inside the `**/*.{jsx,tsx}` override; hook file-shape rules may sit at the react preset root; Effect/Elysia/Bun/Zod/TanStack Router rules go in `/effect`, `/elysia`, `/bun`, `/zod`, or `/tanstack-router`, not `/recommended`)
 5. Add `tests/rules/<surface>/<name>.test.ts`
 6. Export public helpers from `src/index.ts` only if needed
 7. Update `README.md`
@@ -196,7 +213,7 @@ Shared helpers live in `src/utils/{path,ast,jsx,effect,elysia,bun}.ts`. Most con
 - React messages: point at existing UI components by name (`<Button>`), never import paths
 - Sensible defaults; options for overrides
 - Don’t put JSX-only rules in the **core** preset
-- Don’t put Zod, Effect, Elysia, or Bun rules in **core** / **recommended** — use `/zod`, `/effect`, `/elysia`, and `/bun`
+- Don’t put Zod, Effect, Elysia, Bun, or TanStack Router rules in **core** / **recommended** — use `/zod`, `/effect`, `/elysia`, `/bun`, and `/tanstack-router`
 
 ## How to add tests
 
